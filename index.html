@@ -1,30 +1,31 @@
 <!doctype html>
-<html lang="es" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Negative Continued Fractions in Birational Geometry — Computational Tools">
-  <title>Negative Continued Fractions — Computational Tools</title>
+  <title>Negative Continued Fractions in Birational Geometry: Computational Tools</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23404040%22/%3E%3Cpath%20d%3D%22M12%207H8v18h4m8-18h4v18h-4m-8-9h8%22%20stroke%3D%22%23ffffff%22%20fill%3D%22none%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light;
-      --background: #fafaf8;
-      --foreground: #20211f;
-      --muted: #777b74;
-      --line: #dedfd9;
-      --line-strong: #bcbfb7;
-      --hover: #f1f2ee;
-      --focus: #75877c;
+      --background: #fafafa;
+      --foreground: #242424;
+      --muted: #666666;
+      --line: #dedede;
+      --line-strong: #b5b5b5;
+      --hover: #eeeeee;
+      --focus: #626262;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --background: #171918;
-      --foreground: #eeefeb;
-      --muted: #a2a8a0;
-      --line: #393e39;
-      --line-strong: #626a61;
-      --hover: #222623;
-      --focus: #b6c8be;
+      --background: #181818;
+      --foreground: #ededed;
+      --muted: #b0b0b0;
+      --line: #383838;
+      --line-strong: #666666;
+      --hover: #282828;
+      --focus: #bcbcbc;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -179,7 +180,17 @@
     .definition-text + .definition-text { margin-top: 9px; }
     .math-inline { font-family: Cambria, "Times New Roman", serif; font-size: 1.08em; color: var(--foreground); }
     footer { margin-top: auto; padding-top: 76px; color: var(--muted); font-size: 12px; }
-    #home-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    #home-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+    .footer-links { display:flex; align-items:baseline; gap:16px; }
+    .footer-link { font:inherit; color:inherit; background:none; border:0; padding:0; text-decoration:none; cursor:pointer; }
+    .footer-link:hover { color:var(--foreground); text-decoration:underline; text-underline-offset:3px; }
+    .footer-link:focus-visible { outline:2px solid var(--focus); outline-offset:4px; }
+    #citation-dialog { width:min(680px,calc(100% - 36px)); max-height:85vh; padding:24px; border:1px solid var(--line-strong); border-radius:9px; color:var(--foreground); background:var(--background); }
+    #citation-dialog::backdrop { background:rgba(0,0,0,.42); }
+    #citation-text { display:block; width:100%; min-height:135px; resize:vertical; margin:18px 0; padding:12px; border:1px solid var(--line-strong); border-radius:6px; color:var(--foreground); background:var(--background); font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    .citation-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    #citation-status { font-size:12px; color:var(--muted); }
+    @media(max-width:480px) { #citation-dialog { padding:16px; } }
     body.detail-active .heading { display: none; }
     body.detail-active .topbar { align-items: center; }
     body.detail-active .page { padding-top: 45px; }
@@ -393,6 +404,107 @@
     .bib-entry-key { font-weight:600; }
     .bib-list a { color:inherit; text-underline-offset:3px; }
     @media(max-width:480px) { #bibliography-dialog { padding:16px; } .bib-list li { grid-template-columns:1fr; gap:3px; } .preferences { gap:4px; } }
+    /* Shared reading measure, typography and interaction colours. */
+    :root {
+      --background:#fafafa; --foreground:#242424; --muted:#606060;
+      --line:#dedede; --line-strong:#aaaaaa; --hover:#eeeeee;
+      --focus:#555555; --accent:#404040; --paper:#ffffff;
+      --serif:Georgia,"Times New Roman",serif;
+    }
+    html[data-theme="dark"] {
+      --background:#181818; --foreground:#ededed; --muted:#b5b5b5;
+      --line:#383838; --line-strong:#666666; --hover:#282828;
+      --focus:#bcbcbc; --accent:#d0d0d0; --paper:#202020;
+    }
+    .page {width:min(960px, calc(100% - 64px)); padding:clamp(28px,6vh,72px) 0 24px}
+    .topbar {border-top:2px solid var(--foreground); padding-top:20px}
+    .heading {padding-top:22px}
+    h1,.tool-heading,.bib-header h2 {font-family:var(--serif);font-weight:400;letter-spacing:-.038em}
+    h1 {max-width:660px;font-size:clamp(36px,5vw,61px);line-height:1.055;text-wrap:balance}
+    .subtitle {font-size:16px;line-height:1.5;margin-top:16px}
+    .preferences {gap:6px}
+    .preference {height:38px;min-width:38px;background:var(--paper)}
+    .index {margin-top:clamp(36px,7vh,72px)}
+    .group summary,.tool {padding-inline:12px}
+    .group summary:hover,.definition-title:hover {background:var(--hover)}
+    .section-title {font:400 clamp(20px,2.4vw,26px)/1.3 var(--serif);letter-spacing:-.025em}
+    .chevron {width:16px;height:16px}
+    .tool {color:var(--foreground);text-decoration:none;min-height:48px;padding-inline:24px 12px}
+    .tool-arrow {padding:0;color:var(--accent)}
+    footer {padding-top:48px}
+    #home-footer::before {content:"";width:100%;border-top:1px solid var(--line)}
+    #home-footer {row-gap:10px}
+    .footer-link {display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+    body.detail-active .page {padding-top:clamp(18px,3vh,36px)}
+    .tool-view {margin-top:clamp(24px,4vh,44px)}
+    .tool-heading {font-size:clamp(31px,4.1vw,45px);line-height:1.13;margin:0;text-wrap:balance}
+    .tool-description {max-width:77ch;margin:10px 0 0;font-size:15px;line-height:1.6}
+    .workspace {margin-top:26px;padding-top:24px}
+    .field label {font-size:13px;margin-bottom:7px;line-height:18px}
+    .field input,#citation-text {background:var(--paper)}
+    .field-help,.ws-note,.ws-marked-preview {font-size:12px;overflow-wrap:anywhere}
+    .back,.bib-key,.flow-click,.flow-link {color:var(--accent)}
+    .flow-click:not(.flow-row),.flow-link {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+    .flow-link::after,.flow-click:not(.flow-row)::after {content:" →" / "";color:var(--accent)}
+    .result-row {grid-template-columns:minmax(145px,25%) minmax(0,1fr);padding-block:14px}
+    .result-row > * {min-width:0}
+    .result-label {font-size:13px;line-height:1.5}
+    .result-value,table {font-variant-numeric:tabular-nums}
+    .hj-error {border-inline-start:2px solid currentColor;padding:4px 12px;font-size:13px}
+    .zcf-status:empty {display:none}
+    .zcf-enumeration,.ws-train {padding-top:20px}
+    table th {background:var(--hover)!important;vertical-align:bottom}
+    .zcf-table th:first-child,.ws-train-table th:first-child,.af-table th:first-child {padding-left:8px}
+    .zcf-table-scroll,#uroboros-content {overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
+    .zcf-table td,.af-table td,.ws-train-table td {vertical-align:top}
+    .hj-definitions {margin-top:32px}
+    .local-references {margin-top:0}
+    .definition-title {padding:15px 2px;font-size:15px}
+    .definition-text {max-width:80ch;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+    .hj-definitions[open] {padding-bottom:16px}
+    .wh-mode {gap:4px;margin-bottom:20px}
+    .wh-mode button[aria-pressed="true"] {color:var(--accent);border-color:var(--accent)}
+    :focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+    .tool-heading:focus:not(:focus-visible) {outline:0}
+    .ws-marked-preview,.wh-list,.ws-neighborhood {min-width:0;overflow-wrap:anywhere}
+    @media(min-width:761px) {
+      .workspace > div > form > .hj-actions,.workspace > div > form > .zcf-actions {margin-top:25px}
+    }
+    @media(max-width:680px) {
+      .page {width:calc(100% - 32px);padding-top:18px}
+      body:not(.detail-active) .topbar {display:grid;grid-template-columns:1fr;padding-top:12px;gap:16px}
+      body:not(.detail-active) .preferences {grid-row:1;justify-self:end}
+      .heading {padding:0}
+      h1 {font-size:clamp(35px,7.2vw,47px);text-wrap:pretty}
+      .group summary {min-height:66px;padding:12px 4px}
+      .tool {padding-inline:12px 4px}
+      .tool-description {font-size:14px}
+      .result-row {grid-template-columns:minmax(0,1fr);gap:4px}
+      .index {margin-top:32px}
+      .zcf-pager {gap:6px;justify-content:space-between}
+      .zcf-pager .zcf-secondary {font-size:12px;padding-inline:8px}
+      .field input {font-size:16px}
+      .zcf-table-scroll:focus-visible {outline-offset:1px}
+    }
+
+    .copy-row {position:relative;padding-right:38px}
+    .copy-value {position:absolute;right:0;top:9px;display:grid;place-items:center;width:32px;height:32px;
+      background:transparent;border:0;border-radius:4px;color:var(--muted);cursor:pointer}
+    .copy-value:hover {background:var(--hover);color:var(--accent)}
+    .copy-value svg {width:15px;height:15px}
+    .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .flow-click:not(.flow-row) {width:fit-content;max-width:100%}
+    .ws-side-grid .ws-orient {margin-top:25px}
+    @media(max-width:600px){.ws-side-grid .ws-orient {margin-top:0}}
+    .heading h1 {max-width:720px;font-size:clamp(35px,4.5vw,55px)}
+    @media(min-width:940px){.heading h1 span {display:block}}
+    .copy-row {padding-right:0}
+    .copy-row .result-value {margin-right:38px;max-width:calc(100% - 38px)}
+    #theme-toggle {display:grid;place-items:center}
+    #theme-toggle svg {width:17px;height:17px}
+    .scroll-help {font-size:12px;color:var(--muted);margin:6px 0 10px}
+    .scroll-help::before {content:"↔ ";font-family:system-ui}
+    .flow-row td:nth-child(2) {color:var(--accent);text-decoration:underline;text-underline-offset:.22em}
   </style>
 </head>
 <body>
@@ -401,11 +513,11 @@
       <div class="topbar-start">
         <button type="button" id="back" class="back" hidden>← Volver</button>
         <div class="heading">
-          <h1>Negative Continued Fractions in Birational Geometry</h1>
+          <h1>Negative Continued Fractions <span>in Birational Geometry</span></h1>
           <p class="subtitle" id="subtitle">Herramientas computacionales</p>
         </div>
       </div>
-      <div class="preferences" aria-label="Preferences">
+      <div class="preferences" role="group" aria-label="Preferences" data-en-aria-label="Preferences" data-es-aria-label="Preferencias">
         <button class="preference" id="language-toggle" type="button" aria-label="Cambiar a inglés" title="English">EN</button>
         <button class="preference" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Modo oscuro">☾</button>
         <button class="preference" id="bibliography-toggle" type="button" aria-label="Bibliografía" title="Bibliografía" data-es-aria-label="Bibliografía" data-en-aria-label="Bibliography" data-es-title="Bibliografía" data-en-title="Bibliography" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></button>
@@ -419,9 +531,9 @@
           <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <div class="tool-list">
-          <button class="tool" data-tool="hj" type="button"><span class="tool-name" data-es="Fracciones HJ" data-en="HJ continued fractions">Fracciones HJ</span><span class="tool-arrow">→</span></button>
-          <button class="tool" data-tool="zero" type="button"><span class="tool-name" data-es="Fracciones continuas del cero con pesos" data-en="Weighted zero continued fractions">Fracciones continuas del cero con pesos</span><span class="tool-arrow">→</span></button>
-          <button class="tool" data-tool="uroboros" type="button"><span class="tool-name" data-es="Uroboros" data-en="Uroboros">Uroboros</span><span class="tool-arrow">→</span></button>
+          <a class="tool" data-tool="hj" href="#hj"><span class="tool-name" data-es="1.1 Fracciones HJ" data-en="1.1 HJ continued fractions">1.1 Fracciones HJ</span><span class="tool-arrow" aria-hidden="true">→</span></a>
+          <a class="tool" data-tool="zero" href="#zero"><span class="tool-name" data-es="1.2 Fracciones continuas del cero con pesos" data-en="1.2 Weighted zero continued fractions">1.2 Fracciones continuas del cero con pesos</span><span class="tool-arrow" aria-hidden="true">→</span></a>
+          <a class="tool" data-tool="uroboros" href="#uroboros"><span class="tool-name" data-es="1.3 Uroboros" data-en="1.3 Uroboros">1.3 Uroboros</span><span class="tool-arrow" aria-hidden="true">→</span></a>
         </div>
       </details>
       <details class="group" data-group="II">
@@ -430,9 +542,9 @@
           <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <div class="tool-list">
-          <button class="tool" data-tool="cyclic" type="button"><span class="tool-name" data-es="Invariantes de singularidades cíclicas" data-en="Invariants of cyclic quotient singularities">Invariantes de singularidades cíclicas</span><span class="tool-arrow">→</span></button>
-          <button class="tool" data-tool="pm" type="button"><span class="tool-name" data-es="M-resoluciones y N-resoluciones" data-en="M-resolutions and N-resolutions">M-resoluciones y N-resoluciones</span><span class="tool-arrow">→</span></button>
-          <button class="tool" data-tool="wormholes" type="button"><span class="tool-name" data-es="Agujeros de gusano" data-en="Wormholes">Agujeros de gusano</span><span class="tool-arrow">→</span></button>
+          <a class="tool" data-tool="cyclic" href="#cyclic"><span class="tool-name" data-es="2.1 Invariantes de singularidades cíclicas" data-en="2.1 Invariants of cyclic quotient singularities">2.1 Invariantes de singularidades cíclicas</span><span class="tool-arrow" aria-hidden="true">→</span></a>
+          <a class="tool" data-tool="pm" href="#pm"><span class="tool-name" data-es="2.2 M-resoluciones y N-resoluciones" data-en="2.2 M-resolutions and N-resolutions">2.2 M-resoluciones y N-resoluciones</span><span class="tool-arrow" aria-hidden="true">→</span></a>
+          <a class="tool" data-tool="wormholes" href="#wormholes"><span class="tool-name" data-es="2.3 Agujeros de gusano" data-en="2.3 Wormholes">2.3 Agujeros de gusano</span><span class="tool-arrow" aria-hidden="true">→</span></a>
         </div>
       </details>
       <details class="group" data-group="III">
@@ -441,16 +553,16 @@
           <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <div class="tool-list">
-          <button class="tool" data-tool="mk1a" type="button"><span class="tool-name" data-es="De mk1A a mk2A" data-en="From mk1A to mk2A">De mk1A a mk2A</span><span class="tool-arrow">→</span></button>
-          <button class="tool" data-tool="mori" type="button"><span class="tool-name" data-es="Sucesiones de Mori" data-en="Mori sequences">Sucesiones de Mori</span><span class="tool-arrow">→</span></button>
-          <button class="tool" data-tool="mmp" type="button"><span class="tool-name" data-es="MMP numérico" data-en="Numerical MMP">MMP numérico</span><span class="tool-arrow">→</span></button>
-          <button class="tool" data-tool="antiflip" type="button"><span class="tool-name" data-es="Antiflip numérico" data-en="Numerical antiflip">Antiflip numérico</span><span class="tool-arrow">→</span></button>
+          <a class="tool" data-tool="mk1a" href="#mk1a"><span class="tool-name" data-es="3.1 De mk1A a mk2A" data-en="3.1 From mk1A to mk2A">3.1 De mk1A a mk2A</span><span class="tool-arrow" aria-hidden="true">→</span></a>
+          <a class="tool" data-tool="mori" href="#mori"><span class="tool-name" data-es="3.2 Sucesiones de Mori" data-en="3.2 Mori sequences">3.2 Sucesiones de Mori</span><span class="tool-arrow" aria-hidden="true">→</span></a>
+          <a class="tool" data-tool="mmp" href="#mmp"><span class="tool-name" data-es="3.3 MMP numérico" data-en="3.3 Numerical MMP">3.3 MMP numérico</span><span class="tool-arrow" aria-hidden="true">→</span></a>
+          <a class="tool" data-tool="antiflip" href="#antiflip"><span class="tool-name" data-es="3.4 Antiflip numérico" data-en="3.4 Numerical antiflip">3.4 Antiflip numérico</span><span class="tool-arrow" aria-hidden="true">→</span></a>
         </div>
       </details>
     </div>
 
-    <section class="tool-view" id="tool-view" hidden aria-live="polite">
-      <h2 id="tool-heading" class="tool-heading"></h2>
+    <section class="tool-view" id="tool-view" hidden aria-labelledby="tool-heading">
+      <h1 tabindex="-1" id="tool-heading" class="tool-heading"></h1>
       <p id="tool-description" class="tool-description"></p>
       <div class="workspace" id="workspace">
         <div id="hj-workspace" hidden>
@@ -585,7 +697,7 @@
 
         <div id="m-workspace" hidden>
           <form id="m-form" novalidate>
-            <div class="wh-mode" role="group" aria-label="Resolution type"><button id="m-mode-m" class="zcf-secondary" type="button" aria-pressed="true" data-es="M-resoluciones" data-en="M-resolutions">M-resoluciones</button><button id="m-mode-n" class="zcf-secondary" type="button" aria-pressed="false" data-es="N-resoluciones" data-en="N-resolutions">N-resoluciones</button></div>
+            <div class="wh-mode" role="group" aria-label="Resolution type" data-en-aria-label="Resolution type" data-es-aria-label="Tipo de resolución"><button id="m-mode-m" class="zcf-secondary" type="button" aria-pressed="true" data-es="M-resoluciones" data-en="M-resolutions">M-resoluciones</button><button id="m-mode-n" class="zcf-secondary" type="button" aria-pressed="false" data-es="N-resoluciones" data-en="N-resolutions">N-resoluciones</button></div>
             <div class="m-input-grid">
               <div class="field">
                 <label for="m-chain" data-es="Cadena HJ reducida" data-en="Reduced HJ chain">Cadena HJ reducida</label>
@@ -647,17 +759,17 @@
                 <div class="ws-chain-control" id="ws-controls">
                   <div class="field-input"><input id="ws-chain" type="text" value="[2,5,3]" placeholder="[2,5,3]" autocomplete="off" spellcheck="false"></div>
                   <div class="ws-buttons">
-                    <button class="ws-small-button" type="button" data-ws-wahl="left" title="Wahl ←">←</button>
-                    <button class="ws-small-button" type="button" data-ws-wahl="right" title="Wahl →">→</button>
-                    <button class="ws-small-button" type="button" data-ws-wahl="undo" title="Undo / Deshacer">↶</button>
-                    <button class="ws-small-button" type="button" data-ws-wahl="reflect" title="Reflect / Reflejar">⇄</button>
+                    <button class="ws-small-button" type="button" data-ws-wahl="left" aria-label="Left Wahl operation" data-en-aria-label="Left Wahl operation" data-es-aria-label="Operación izquierda de Wahl" data-en-title="Left Wahl operation" data-es-title="Operación izquierda de Wahl">←</button>
+                    <button class="ws-small-button" type="button" data-ws-wahl="right" aria-label="Right Wahl operation" data-en-aria-label="Right Wahl operation" data-es-aria-label="Operación derecha de Wahl" data-en-title="Right Wahl operation" data-es-title="Operación derecha de Wahl">→</button>
+                    <button class="ws-small-button" type="button" data-ws-wahl="undo" aria-label="Undo" data-en-aria-label="Undo" data-es-aria-label="Deshacer" data-en-title="Undo" data-es-title="Deshacer">↶</button>
+                    <button class="ws-small-button" type="button" data-ws-wahl="reflect" aria-label="Reflect the chain" data-en-aria-label="Reflect the chain" data-es-aria-label="Reflejar la cadena" data-en-title="Reflect the chain" data-es-title="Reflejar la cadena">⇄</button>
                   </div>
                 </div>
                 <p class="field-help" data-es="Los controles aplican las operaciones de Wahl y permiten reflejar la cadena." data-en="The controls apply Wahl operations and reflect the chain.">Los controles aplican las operaciones de Wahl y permiten reflejar la cadena.</p>
               </div>
               <div class="field">
                 <label for="ws-mark" data-es="Marca k" data-en="Mark k">Marca k</label>
-                <div class="ws-mark-step"><input id="ws-mark" value="1" inputmode="numeric" autocomplete="off" spellcheck="false"><div class="ws-mark-step-actions"><button type="button" class="ws-small-button" id="ws-mark-up" aria-label="Increase mark">▲</button><button type="button" class="ws-small-button" id="ws-mark-down" aria-label="Decrease mark">▼</button></div></div>
+                <div class="ws-mark-step"><input id="ws-mark" value="1" inputmode="numeric" autocomplete="off" spellcheck="false"><div class="ws-mark-step-actions"><button type="button" class="ws-small-button" id="ws-mark-up" aria-label="Increase mark" data-en-aria-label="Increase mark" data-es-aria-label="Aumentar la marca" data-en-title="Increase mark" data-es-title="Aumentar la marca">▲</button><button type="button" class="ws-small-button" id="ws-mark-down" aria-label="Decrease mark" data-en-aria-label="Decrease mark" data-es-aria-label="Disminuir la marca" data-en-title="Decrease mark" data-es-title="Disminuir la marca">▼</button></div></div>
                 <span class="ws-marked-preview ws-mono" id="ws-marked-preview"></span>
                 <p class="field-help" data-es="1 ≤ k ≤ r." data-en="1 ≤ k ≤ r.">1 ≤ k ≤ r.</p>
               </div>
@@ -686,7 +798,7 @@
               <div class="field"><label for="mori-left" data-es="Cadena de Wahl izquierda" data-en="Left Wahl chain">Cadena de Wahl izquierda</label><input id="mori-left" value="[4]" spellcheck="false" autocomplete="off"><p class="ws-note" data-es="Se permite [] como extremo liso." data-en="[] is allowed as a smooth endpoint.">Se permite [] como extremo liso.</p></div>
               <div class="ws-dash">−</div>
               <div class="field"><label for="mori-right" data-es="Cadena de Wahl derecha" data-en="Right Wahl chain">Cadena de Wahl derecha</label><input id="mori-right" value="[2,2,6]" spellcheck="false" autocomplete="off"><p class="ws-note" data-es="Se permite [] como extremo liso." data-en="[] is allowed as a smooth endpoint.">Se permite [] como extremo liso.</p></div>
-              <button type="button" id="mori-orient" class="ws-small-button ws-orient" title="Orient / Orientar" aria-label="Orient left to right">↦</button>
+              <button type="button" id="mori-orient" class="ws-small-button ws-orient" title="Orient / Orientar" aria-label="Orient left to right" data-en-aria-label="Orient left to right" data-es-aria-label="Orientar de izquierda a derecha" data-en-title="Orient left to right" data-es-title="Orientar de izquierda a derecha">↦</button>
             </div>
             <div class="hj-actions"><button type="submit" class="compute" data-es="Calcular" data-en="Compute">Calcular</button></div>
           </form>
@@ -744,7 +856,7 @@
             <div class="ws-train">
               <div class="ws-train-header"><h3 class="zcf-subheading" data-es="Vecindades iniciales" data-en="Initial neighborhoods">Vecindades iniciales</h3></div>
               <div class="zcf-table-scroll">
-                <table class="af-table" aria-label="Initial Mori neighborhoods">
+                <table class="af-table" aria-label="Initial Mori neighborhoods" data-en-aria-label="Initial Mori neighborhoods" data-es-aria-label="Vecindades iniciales de Mori">
                   <thead><tr><th>#</th><th data-es="mk2A inicial" data-en="Initial mk2A">mk2A inicial</th><th data-es="Pares iniciales" data-en="Initial pairs">Pares iniciales</th></tr></thead>
                   <tbody id="antiflip-body"></tbody>
                 </table>
@@ -765,7 +877,7 @@
               <div class="field"><label for="mmp-left" data-es="Cadena de Wahl izquierda" data-en="Left Wahl chain">Cadena de Wahl izquierda</label><input id="mmp-left" value="[4]" spellcheck="false" autocomplete="off"><p class="ws-note" data-es="Se permite [] como extremo liso." data-en="[] is allowed as a smooth endpoint.">Se permite [] como extremo liso.</p></div>
               <div class="ws-dash">−</div>
               <div class="field"><label for="mmp-right" data-es="Cadena de Wahl derecha" data-en="Right Wahl chain">Cadena de Wahl derecha</label><input id="mmp-right" value="[2,2,6]" spellcheck="false" autocomplete="off"><p class="ws-note" data-es="Se permite [] como extremo liso." data-en="[] is allowed as a smooth endpoint.">Se permite [] como extremo liso.</p></div>
-              <button type="button" id="mmp-orient" class="ws-small-button ws-orient" title="Orient / Orientar" aria-label="Orient left to right">↦</button>
+              <button type="button" id="mmp-orient" class="ws-small-button ws-orient" title="Orient / Orientar" aria-label="Orient left to right" data-en-aria-label="Orient left to right" data-es-aria-label="Orientar de izquierda a derecha" data-en-title="Orient left to right" data-es-title="Orientar de izquierda a derecha">↦</button>
             </div>
             <div class="hj-actions"><button type="submit" class="compute" data-es="Calcular" data-en="Compute">Calcular</button></div>
           </form>
@@ -790,7 +902,7 @@
 
 <div id="uroboros-workspace" hidden>
   <form id="uroboros-form" novalidate>
-    <div class="wh-mode" role="group" aria-label="Enumeration mode"><button id="uroboros-fixed" class="zcf-secondary" type="button" aria-pressed="true" data-es="Invariante fijo" data-en="Fixed invariant">Invariante fijo</button><button id="uroboros-bounded" class="zcf-secondary" type="button" aria-pressed="false" data-es="Invariantes hasta N" data-en="Invariants up to N">Invariantes hasta N</button></div>
+    <div class="wh-mode" role="group" aria-label="Enumeration mode" data-en-aria-label="Enumeration mode" data-es-aria-label="Modo de enumeración"><button id="uroboros-fixed" class="zcf-secondary" type="button" aria-pressed="true" data-es="Invariante fijo" data-en="Fixed invariant">Invariante fijo</button><button id="uroboros-bounded" class="zcf-secondary" type="button" aria-pressed="false" data-es="Invariantes hasta N" data-en="Invariants up to N">Invariantes hasta N</button></div>
     <div id="uroboros-fixed-field"><div class="field"><label for="uroboros-delta" data-es="Invariante δ" data-en="Invariant δ">Invariante δ</label><div class="zcf-stepper"><input id="uroboros-delta" type="text" autocomplete="off" spellcheck="false" value="13" inputmode="numeric"><div class="zcf-stepper-buttons"><button id="uroboros-delta-up" class="zcf-stepper-button" type="button" aria-label="Invariante siguiente de uroboros" title="Invariante siguiente de uroboros" data-es-aria-label="Invariante siguiente de uroboros" data-en-aria-label="Next uroboros invariant" data-es-title="Invariante siguiente de uroboros" data-en-title="Next uroboros invariant">▲</button><button id="uroboros-delta-down" class="zcf-stepper-button" type="button" aria-label="Invariante anterior de uroboros" title="Invariante anterior de uroboros" data-es-aria-label="Invariante anterior de uroboros" data-en-aria-label="Previous uroboros invariant" data-es-title="Invariante anterior de uroboros" data-en-title="Previous uroboros invariant">▼</button></div></div><p class="field-help" data-es="Entero no negativo." data-en="Nonnegative integer.">Entero no negativo.</p></div></div>
     <div id="uroboros-bounded-field" hidden><div class="field"><label for="uroboros-N" data-es="Cota superior N" data-en="Upper bound N">Cota superior N</label><input id="uroboros-N" type="text" autocomplete="off" spellcheck="false" value="100" inputmode="numeric"><p class="field-help" data-es="Entero no negativo." data-en="Nonnegative integer.">Entero no negativo.</p></div></div>
     <div class="zcf-actions"><button id="uroboros-compute" class="compute" type="submit"  data-es="Calcular" data-en="Compute">Calcular</button><button id="uroboros-stop" class="zcf-secondary" type="button" hidden data-es="Cancelar" data-en="Cancel">Cancelar</button></div>
@@ -802,7 +914,7 @@
     <div id="uroboros-content"></div>
     <div class="zcf-pager" id="uroboros-pager" hidden><button id="uroboros-prev" class="zcf-secondary" type="button"  data-es="← Anteriores 20" data-en="← Previous 20">← Anteriores 20</button><span class="zcf-page-number" id="uroboros-page"></span><button id="uroboros-next" class="zcf-secondary" type="button"  data-es="Siguientes 20 →" data-en="Next 20 →">Siguientes 20 →</button></div>
   </section><details class="hj-definitions"><summary class="definition-title"><span data-es="Definiciones" data-en="Definitions">Definiciones</span><svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-  <p class="definition-text" data-es="Sea B=[b₁,…,bₛ] una cadena de agujero de gusano. Las dos ZCF de peso λ=1 soportadas en B se obtienen restando una unidad en dos posiciones, denominadas marcas. El invariante δ(B) es el numerador de la subcadena comprendida estrictamente entre las marcas de cualquiera de estas ZCF; no depende de la ZCF elegida." data-en="Let B=[b₁,…,bₛ] be a wormhole chain. The two ZCFs of weight λ=1 supported on B are obtained by subtracting one from two entries, whose positions are called marks. The invariant δ(B) is the numerator of the subchain strictly between the marks of either ZCF; it is independent of the chosen ZCF.">Sea B=[b₁,…,bₛ] una cadena de agujero de gusano. Las dos ZCF de peso λ=1 soportadas en B se obtienen restando una unidad en dos posiciones, denominadas marcas. El invariante δ(B) es el numerador de la subcadena comprendida estrictamente entre las marcas de cualquiera de estas ZCF; no depende de la ZCF elegida.</p>
+  <p class="definition-text" data-es="Sea B=[b₁,…,bₛ] una cadena de agujero de gusano. Las dos ZCF de peso λ=1 soportadas en B se obtienen restando una unidad en dos posiciones, denominadas marcas. El invariante δ(B) es el numerador de la subcadena comprendida estrictamente entre las marcas de cualquiera de estas ZCF; no depende de la ZCF elegida. Se adopta la convención de que el numerador de la cadena vacía es 1." data-en="Let B=[b₁,…,bₛ] be a wormhole chain. The two ZCFs of weight λ=1 supported on B are obtained by subtracting one from two entries, whose positions are called marks. The invariant δ(B) is the numerator of the subchain strictly between the marks of either ZCF; it is independent of the chosen ZCF. By convention, the numerator of the empty chain is 1.">Sea B=[b₁,…,bₛ] una cadena de agujero de gusano. Las dos ZCF de peso λ=1 soportadas en B se obtienen restando una unidad en dos posiciones, denominadas marcas. El invariante δ(B) es el numerador de la subcadena comprendida estrictamente entre las marcas de cualquiera de estas ZCF; no depende de la ZCF elegida. Se adopta la convención de que el numerador de la cadena vacía es 1.</p>
   <p class="definition-text" data-es="La incidencia auxiliar de B es h(B)=3s−1−∑bᵢ y su ciclo asociado es Q(B)=(b₁,…,bₛ,h(B)). Un uroboro es una cadena de agujero de gusano B tal que h(B)&gt;1." data-en="The auxiliary incidence of B is h(B)=3s−1−∑bᵢ, and its associated cycle is Q(B)=(b₁,…,bₛ,h(B)). A uroboros is a wormhole chain B such that h(B)&gt;1.">La incidencia auxiliar de B es h(B)=3s−1−∑bᵢ y su ciclo asociado es Q(B)=(b₁,…,bₛ,h(B)). Un uroboro es una cadena de agujero de gusano B tal que h(B)&gt;1.</p>
   <p class="definition-text" data-es="Las operaciones L(B)=[h(B)+1,b₁,…,bₛ₋₁,bₛ+1] y R(B)=[b₁+1,b₂,…,bₛ,h(B)+1] producen cadenas de agujero de gusano, preservan δ y satisfacen h(L(B))=h(R(B))=1." data-en="The operations L(B)=[h(B)+1,b₁,…,bₛ₋₁,bₛ+1] and R(B)=[b₁+1,b₂,…,bₛ,h(B)+1] produce wormhole chains, preserve δ, and satisfy h(L(B))=h(R(B))=1.">Las operaciones L(B)=[h(B)+1,b₁,…,bₛ₋₁,bₛ+1] y R(B)=[b₁+1,b₂,…,bₛ,h(B)+1] producen cadenas de agujero de gusano, preservan δ y satisfacen h(L(B))=h(R(B))=1.</p>
   <p class="definition-text" data-es="Una cadena de agujero de gusano es inicial si no pertenece a la imagen de L ni a la de R. Las cadenas iniciales son los uroboros y las cadenas degeneradas [3ᵃ,2,2,3ᵃ], con a≥1, donde 3ᵃ denota a coeficientes consecutivos iguales a 3. Toda cadena de agujero de gusano se obtiene de una cadena inicial mediante una sucesión finita de operaciones L y R." data-en="A wormhole chain is initial if it belongs to neither the image of L nor that of R. The initial chains are the uroboros and the degenerate chains [3ᵃ,2,2,3ᵃ], with a≥1, where 3ᵃ denotes a consecutive coefficients equal to 3. Every wormhole chain is obtained from an initial chain by a finite sequence of operations L and R.">Una cadena de agujero de gusano es inicial si no pertenece a la imagen de L ni a la de R. Las cadenas iniciales son los uroboros y las cadenas degeneradas [3ᵃ,2,2,3ᵃ], con a≥1, donde 3ᵃ denota a coeficientes consecutivos iguales a 3. Toda cadena de agujero de gusano se obtiene de una cadena inicial mediante una sucesión finita de operaciones L y R.</p>
@@ -815,7 +927,7 @@
   <div class="hj-actions"><button id="wormholes-compute" class="compute" type="submit" data-es="Calcular" data-en="Compute">Calcular</button></div>
  </form>
  <p class="hj-error" id="wormholes-error" role="alert" hidden></p>
- <section class="hj-results" id="wormholes-results" hidden><div class="result-row"><div class="result-label" data-es="Tipo de cadena dual B" data-en="Type of dual chain B">Tipo de cadena dual B</div><div class="result-value" id="wormholes-kind">—</div></div><div class="result-row"><div class="result-label" data-es="Par (m,q)" data-en="Pair (m,q)">Par (m,q)</div><div class="result-value" id="wormholes-pair">—</div></div><div class="result-row"><div class="result-label" data-es="Cadena dual B" data-en="Dual chain B">Cadena dual B</div><div class="result-value" id="wormholes-dual">—</div></div><div id="wormholes-details" hidden><div class="result-row"><div class="result-label" data-es="δ" data-en="δ">δ</div><div class="result-value" id="wormholes-delta">—</div></div><div class="result-row"><div class="result-label" data-es="Incidencia auxiliar h" data-en="Auxiliary incidence h">Incidencia auxiliar h</div><div class="result-value" id="wormholes-h">—</div></div><div class="result-row"><div class="result-label" data-es="Ciclo asociado Q" data-en="Associated cycle Q">Ciclo asociado Q</div><div class="result-value" id="wormholes-cycle">—</div></div><div class="zcf-table-scroll"><table class="zcf-table wh-table" aria-label="Extremal P-resolutions"><thead><tr><th>ZCF</th><th data-es="P-resolución extremal" data-en="Extremal P-resolution">P-resolución extremal</th></tr></thead><tbody id="wormholes-table-body"></tbody></table></div><div class="result-row" id="wormholes-origins-row" hidden><div class="result-label" data-es="Cadenas iniciales" data-en="Initial chains">Cadenas iniciales</div><div class="result-value" id="wormholes-origins">—</div></div></div></section>
+ <section class="hj-results" id="wormholes-results" hidden><div class="result-row"><div class="result-label" data-es="Tipo de cadena dual B" data-en="Type of dual chain B">Tipo de cadena dual B</div><div class="result-value" id="wormholes-kind">—</div></div><div class="result-row"><div class="result-label" data-es="Par (m,q)" data-en="Pair (m,q)">Par (m,q)</div><div class="result-value" id="wormholes-pair">—</div></div><div class="result-row"><div class="result-label" data-es="Cadena dual B" data-en="Dual chain B">Cadena dual B</div><div class="result-value" id="wormholes-dual">—</div></div><div id="wormholes-details" hidden><div class="result-row"><div class="result-label" data-es="δ" data-en="δ">δ</div><div class="result-value" id="wormholes-delta">—</div></div><div class="result-row"><div class="result-label" data-es="Incidencia auxiliar h" data-en="Auxiliary incidence h">Incidencia auxiliar h</div><div class="result-value" id="wormholes-h">—</div></div><div class="result-row"><div class="result-label" data-es="Ciclo asociado Q" data-en="Associated cycle Q">Ciclo asociado Q</div><div class="result-value" id="wormholes-cycle">—</div></div><div class="zcf-table-scroll"><table class="zcf-table wh-table" aria-label="Extremal P-resolutions" data-en-aria-label="Extremal P-resolutions" data-es-aria-label="P-resoluciones extremales"><thead><tr><th>ZCF</th><th data-es="P-resolución extremal" data-en="Extremal P-resolution">P-resolución extremal</th></tr></thead><tbody id="wormholes-table-body"></tbody></table></div><div class="result-row" id="wormholes-origins-row" hidden><div class="result-label" data-es="Cadenas iniciales" data-en="Initial chains">Cadenas iniciales</div><div class="result-value" id="wormholes-origins">—</div></div></div></section>
  <details class="hj-definitions"><summary class="definition-title"><span data-es="Definiciones" data-en="Definitions">Definiciones</span><svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <p class="definition-text" data-es="Sea E la cadena HJ reducida de una singularidad de agujero de gusano y B=D(E) su cadena dual. Se consideran el invariante δ(B), la incidencia auxiliar h(B), el ciclo Q(B) y las cadenas iniciales de B definidos en §1.3." data-en="Let E be the reduced HJ chain of a wormhole singularity and B=D(E) its dual chain. We consider the invariant δ(B), the auxiliary incidence h(B), the cycle Q(B), and the initial chains of B defined in §1.3.">Sea E la cadena HJ reducida de una singularidad de agujero de gusano y B=D(E) su cadena dual. Se consideran el invariante δ(B), la incidencia auxiliar h(B), el ciclo Q(B) y las cadenas iniciales de B definidos en §1.3.</p>
   <p class="definition-text" data-es="A cada una de las dos ZCF de peso λ=1 soportadas en B le corresponde una P-resolución extremal de la singularidad, expresada mediante la notación de §2.2. Las barras sobre las entradas de las ZCF indican las marcas." data-en="Each of the two ZCFs of weight λ=1 supported on B corresponds to an extremal P-resolution of the singularity, expressed using the notation of §2.2. Overbars on ZCF entries indicate the marks.">A cada una de las dos ZCF de peso λ=1 soportadas en B le corresponde una P-resolución extremal de la singularidad, expresada mediante la notación de §2.2. Las barras sobre las entradas de las ZCF indican las marcas.</p>
@@ -826,9 +938,24 @@
       </div>
     </section>
 
-    <footer id="home-footer"><span data-es="Geometría birracional" data-en="Birational geometry">Geometría birracional</span><span>2026</span></footer>
+    <footer id="home-footer">
+      <span><span data-es="Geometría birracional" data-en="Birational geometry">Geometría birracional</span> · 2026</span>
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/sef331/NCF" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" id="citation-toggle" class="footer-link" aria-haspopup="dialog" data-es="Citar" data-en="Cite">Citar</button>
+      </div>
+    </footer>
     <footer id="section-footer" hidden></footer>
   </main>
+<dialog id="citation-dialog" aria-labelledby="citation-heading">
+  <div class="bib-header"><h2 id="citation-heading" data-es="Citar este programa" data-en="Cite this software">Citar este programa</h2><button type="button" id="citation-close" class="preference" aria-label="Cerrar" title="Cerrar" data-es-aria-label="Cerrar" data-en-aria-label="Close" data-es-title="Cerrar" data-en-title="Close">×</button></div>
+  <textarea id="citation-text" readonly spellcheck="false" aria-label="LaTeX citation" data-en-aria-label="LaTeX citation" data-es-aria-label="Cita en LaTeX" rows="6">\bibitem{F26}
+S.~Flores,
+\emph{Negative Continued Fractions in Birational Geometry: Computational Tools},
+2026.
+\url{https://sef331.github.io/NCF/}</textarea>
+  <div class="citation-actions"><button type="button" id="citation-copy" class="zcf-secondary" data-es="Copiar" data-en="Copy">Copiar</button><span id="citation-status" role="status"></span></div>
+</dialog>
 <dialog id="bibliography-dialog" aria-labelledby="bibliography-heading">
   <div class="bib-header"><h2 id="bibliography-heading" data-es="Bibliografía" data-en="Bibliography">Bibliografía</h2><button type="button" id="bibliography-close" class="preference" aria-label="Cerrar" title="Cerrar" data-es-aria-label="Cerrar" data-en-aria-label="Close" data-es-title="Cerrar" data-en-title="Close">×</button></div>
   <ul class="bib-list"><li id="bib-BC94" tabindex="-1"><span class="bib-entry-key">[BC94]</span><span>K. Behnke and J. A. Christophersen, <a href="https://doi.org/10.2307/2375004" target="_blank" rel="noopener noreferrer"><cite>M-resolutions and deformations of quotient singularities</cite></a>. Amer. J. Math. 116 (1994), 881–903.</span></li>
@@ -920,33 +1047,41 @@ root.NCFWormholes=Object.freeze({frac,expand,dual,gcd,sqrt,recognize,transform,o
       const langToggle = document.getElementById('language-toggle');
       const themeToggle = document.getElementById('theme-toggle');
       const groups = [...document.querySelectorAll('details.group')];
+      const toolNumber = {hj:'1.1', zero:'1.2', uroboros:'1.3', cyclic:'2.1', pm:'2.2', wormholes:'2.3', mk1a:'3.1', mori:'3.2', mmp:'3.3', antiflip:'3.4'};
       const sectionOf = {uroboros:'I',wormholes:'II',hj: 'I', zero: 'I', cyclic: 'II', pm: 'II', mk1a: 'III', mori: 'III', mmp: 'III', antiflip: 'III'};
       const footer = document.getElementById('section-footer');
       const back = document.getElementById('back');
       const stored = key => { try { return localStorage.getItem(key); } catch { return null; } };
       const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-      let language = stored('ncf-minimal-lang') === 'en' ? 'en' : 'es';
+      let language = stored('ncf-minimal-lang') === 'es' ? 'es' : 'en';
       let theme = stored('ncf-minimal-theme');
       if (theme !== 'dark' && theme !== 'light') theme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       let active = null;
-      const flowStack = [];
+      const routeId = id => Object.hasOwn(modules, id) ? id : null;
+      const routeState = (id, hasPrevious) => ({ncfRoute: id, ncfHasPrevious: hasPrevious});
 
+      let renderedLanguage = null;
       function render() {
+        const translate = renderedLanguage !== language;
+        renderedLanguage = language;
         doc.lang = language;
         doc.dataset.theme = theme;
         document.getElementById('subtitle').textContent = language === 'es' ? 'Herramientas computacionales' : 'Computational tools';
-        document.querySelectorAll('[data-es][data-en]').forEach(node => {
-          if (node.hasAttribute('data-rich')) node.innerHTML = node.dataset[language];
-          else node.textContent = node.dataset[language];
-        });
-        document.querySelectorAll('[data-es-aria-label][data-en-aria-label]').forEach(node => {
-          node.setAttribute('aria-label', language === 'es' ? node.dataset.esAriaLabel : node.dataset.enAriaLabel);
-          node.title = language === 'es' ? node.dataset.esTitle : node.dataset.enTitle;
-        });
+        if (translate) {
+          document.querySelectorAll('[data-es][data-en]').forEach(node => {
+            if (node.hasAttribute('data-rich')) node.innerHTML = node.dataset[language];
+            else node.textContent = node.dataset[language];
+          });
+          document.querySelectorAll('[data-es-aria-label][data-en-aria-label]').forEach(node => {
+            node.setAttribute('aria-label', language === 'es' ? node.dataset.esAriaLabel : node.dataset.enAriaLabel);
+            if (node.hasAttribute('data-en-title')) node.title = language === 'es' ? node.dataset.esTitle : node.dataset.enTitle;
+          });
+        }
         langToggle.textContent = language === 'es' ? 'EN' : 'ES';
         langToggle.title = language === 'es' ? 'English' : 'Español';
-        langToggle.setAttribute('aria-label', language === 'es' ? 'Switch to English' : 'Cambiar a español');
-        themeToggle.textContent = theme === 'light' ? '☾' : '☀';
+        langToggle.setAttribute('aria-label', language === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+        const glyph = theme === 'light' ? '<path d="M16 13a7 7 0 0 1-9-9 7.5 7.5 0 1 0 9 9Z"/>' : '<circle cx="10" cy="10" r="3.5"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4m0-12.8L15 5M5 15l-1.4 1.4"/>';
+        themeToggle.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'+glyph+'</svg>';
         themeToggle.title = theme === 'light' ? (language === 'es' ? 'Modo oscuro' : 'Dark mode') : (language === 'es' ? 'Modo claro' : 'Light mode');
         themeToggle.setAttribute('aria-label', themeToggle.title);
         back.textContent = language === 'es' ? '← Volver' : '← Back';
@@ -960,33 +1095,41 @@ root.NCFWormholes=Object.freeze({frac,expand,dual,gcd,sqrt,recognize,transform,o
         }
         document.getElementById('workspace-placeholder').textContent = language === 'es' ? 'Área reservada para incorporar el algoritmo.' : 'Reserved space for the algorithm.';
         if (active) {
-          document.getElementById('tool-heading').textContent = modules[active][language][0];
+          document.getElementById('tool-heading').textContent = toolNumber[active] + ' ' + modules[active][language][0];
           document.getElementById('tool-description').textContent = modules[active][language][1];
         }
-        window.dispatchEvent(new Event('ncf:render'));
+        document.title = active ? modules[active][language][0] + ' · NCF' : 'Negative Continued Fractions in Birational Geometry: Computational Tools';
+        if (translate) window.dispatchEvent(new Event('ncf:render'));
       }
-      function navigate(id, setHash = true, preservePrevious = false) {
+      function navigate(id, push = true) {
+        const next = routeId(id);
+        if (push && next === active) return;
+        if (push) {
+          const url = location.pathname + location.search + (next ? '#' + next : '');
+          history.pushState(routeState(next, true), '', url);
+        }
         const previous = active;
-        active = Object.hasOwn(modules, id) ? id : null;
+        active = next;
         index.hidden = !!active;
         toolView.hidden = !active;
         document.body.classList.toggle('detail-active', !!active);
-        if (setHash) {
-          const url = location.pathname + location.search + (active ? '#' + active : '');
-          try { history.replaceState(null, '', url); } catch {}
-        }
         document.getElementById('hj-workspace').hidden = active !== 'hj';
         document.getElementById('zcf-workspace').hidden = active !== 'zero';
         document.getElementById('cyclic-workspace').hidden = active !== 'cyclic';
         document.getElementById('m-workspace').hidden = active !== 'pm';
         for (const name of ['mk1a','mori','mmp','antiflip','uroboros','wormholes']) document.getElementById(name+'-workspace').hidden = active !== name;
         document.getElementById('workspace-placeholder').hidden = active === 'hj' || active === 'zero' || active === 'cyclic' || active === 'pm' || active === 'mk1a' || active === 'mori' || active === 'mmp' || active === 'antiflip' || active === 'uroboros' || active === 'wormholes';
-        // Keep paginated calculations alive while following a mathematical link.
-        // Leaving a tool normally still cancels its worker.
-        if (previous === 'pm' && !preservePrevious) window.dispatchEvent(new Event('ncf:m-leave'));
-        if (previous === 'zero' && !preservePrevious) window.dispatchEvent(new Event('ncf:zcf-leave'));
-        if (previous === 'uroboros' && active !== previous && !preservePrevious) window.dispatchEvent(new Event('ncf:uroboros-leave'));
+        // Preserve each tool's live session, including paginated results and workers.
+        // Explicit cancellation, new inputs and page unload retain their existing behavior.
         render();
+        if (next) {
+          document.getElementById('tool-heading').focus({preventScroll:true});
+        } else if (previous) {
+          const link = index.querySelector('[data-tool="' + previous + '"]');
+          link.closest('details').open = true;
+          link.focus();
+          return;
+        }
         window.scrollTo(0, 0);
       }
       // Exact computations for the first module. Other modules remain placeholders.
@@ -1086,12 +1229,14 @@ root.NCFWormholes=Object.freeze({frac,expand,dual,gcd,sqrt,recognize,transform,o
       groups.forEach(group => group.addEventListener('toggle', () => {
         if (group.open) groups.forEach(other => { if (other !== group) other.open = false; });
       }));
-      document.querySelectorAll('[data-tool]').forEach(button => button.addEventListener('click', () => {
-        flowStack.length = 0;
+      document.querySelectorAll('[data-tool]').forEach(button => button.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
         navigate(button.dataset.tool);
       }));
       document.getElementById('back').addEventListener('click', () => {
-        if (flowStack.length) navigate(flowStack.pop(), true, true);
+        // Traverse only entries created by NCF; a standalone deep link returns home.
+        if (history.state?.ncfRoute === active && history.state?.ncfHasPrevious === true) history.back();
         else navigate(null);
       });
       // A single, deliberately small internal navigation contract. No extra engines.
@@ -1106,21 +1251,27 @@ root.NCFWormholes=Object.freeze({frac,expand,dual,gcd,sqrt,recognize,transform,o
             tool==='zero' && (id==='zcf-chain' || id==='zcf-lambda')
           )) return;
         }
-        if (active && active !== tool) flowStack.push(active);
-        navigate(tool, true, true);
+        navigate(tool);
         for (const [id,value] of Object.entries(fields)) document.getElementById(id).value = String(value);
         if (form) document.getElementById(form)?.requestSubmit();
       });
       langToggle.addEventListener('click', () => { language = language === 'es' ? 'en' : 'es'; save('ncf-minimal-lang', language); if (!hjError.hidden) computeHJ(); render(); });
       themeToggle.addEventListener('click', () => { theme = theme === 'light' ? 'dark' : 'light'; save('ncf-minimal-theme', theme); render(); });
-      function navigateFromHash() {
-        let id;
-        try { id = decodeURIComponent(location.hash.slice(1)); }
-        catch { id = null; }
-        navigate(id, false);
+      function readRoute() {
+        try { return routeId(decodeURIComponent(location.hash.slice(1))); }
+        catch { return null; }
       }
+      function navigateFromHash() {
+        const id = readRoute();
+        // A traversal can fire both popstate and hashchange. Render only once.
+        if (id !== active) navigate(id, false);
+      }
+      const initialRoute = readRoute();
+      const hasPrevious = history.state?.ncfRoute === initialRoute && history.state?.ncfHasPrevious === true;
+      history.replaceState(routeState(initialRoute, hasPrevious), '', location.href);
+      window.addEventListener('popstate', navigateFromHash);
       window.addEventListener('hashchange', navigateFromHash);
-      navigateFromHash();
+      navigate(initialRoute, false);
     })();
   </script>
 
@@ -1636,6 +1787,9 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
         $('zcf-error').hidden = false;
       }
       function refresh() {
+        if (!$('zcf-error').hidden) {
+          try { input(); } catch (error) { showError(error.message); }
+        }
         const resultVisible = !$('zcf-results').hidden;
         if (!resultVisible) return;
         $('zcf-total').textContent = knownTotal === null ? '—' : format(knownTotal);
@@ -2270,8 +2424,7 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
       window.addEventListener('ncf:render',()=>{
         if(cyclicLanguage!==es()){
           cyclicLanguage=es();
-          $('cyclic-error').hidden=true;
-          $('cyclic-error').textContent='';
+          if (!$('cyclic-error').hidden) run();
         }
       });
       $('cyclic-chain').addEventListener('input', () => {
@@ -2806,7 +2959,7 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
   const flow=(tool,fields,form)=>window.dispatchEvent(new CustomEvent('ncf:flow',{detail:{tool,fields,form}}));
   const linkTo=(element,label,callback)=>{
     element.classList.add('flow-click');element.setAttribute('role','button');element.tabIndex=0;
-    element.title=label;element.setAttribute('aria-label',label);
+    element.title=label;element.setAttribute('aria-description',label);
     element.onclick=callback;
     element.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();callback();}};
   };
@@ -2816,6 +2969,7 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
   const openAntiflip=(l,c,r)=>flow('antiflip',{'antiflip-left':sideInput(l),'antiflip-c':String(c),'antiflip-right':sideInput(r)},'antiflip-form');
   const showError=(root,error)=>{
     const text=error?.message||String(error);
+    $(root+'-error').dataset.message=text;
     $(root+'-error').textContent=tr(text);
     $(root+'-error').hidden=false;
     $(root+'-results').hidden=true;
@@ -2898,6 +3052,7 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
   const hide=root=>{$(root+'-results').hidden=true;clearError(root);};
   function runMk1a(event){
     event?.preventDefault();clearError('mk1a');
+    updateMarkPreview();
     try{
       const c=parseWahl($('ws-chain').value),k=parseK(),data=W.computeMk1aData(c,k);
       $('mk1a-triple').textContent='('+[data.delta,data.Delta,data.Omega].join(', ')+')';
@@ -3083,13 +3238,18 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
     hide('antiflip');currentAntiflip=null;
   });
   // Canonical HJ / cyclic data can enter the same mathematical workflow.
+  function bindResultLinks(){
   linkTo($('hj-reduced'),tip('Examinar invariantes de esta singularidad','Inspect invariants of this singularity'),
     ()=>flow('cyclic',{'cyclic-chain':$('hj-reduced').textContent},'cyclic-form'));
   linkTo($('hj-dual'),tip('Enumerar las ZCF de esta cadena dual','Enumerate ZCFs of this dual chain'),
     ()=>flow('zero',{'zcf-chain':$('hj-dual').textContent,'zcf-lambda':'-1'},'zcf-form'));
   linkTo($('cyclic-mq'),tip('Enumerar M-resoluciones de esta singularidad','Enumerate M-resolutions of this singularity'),
     ()=>flow('pm',{'m-chain':$('cyclic-chain').value},'m-form'));
+  }
+  bindResultLinks();
   window.addEventListener('ncf:render',()=>{
+    bindResultLinks();
+    for(const el of document.querySelectorAll('.hj-error[data-message]:not([hidden])')) el.textContent=tr(el.dataset.message);
     // The shell translates static labels. These values depend on active language.
     if(!$('mk1a-results').hidden){try{runMk1a();}catch{}}
     if(currentMori&&!$('mori-results').hidden)renderMori(currentMori);
@@ -3158,13 +3318,13 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
  function fixedRows(data){return data.groups.flatMap(g=>g.chains).map(B=>({B,h:3n*BigInt(B.length)-1n-B.reduce((a,b)=>a+b,0n)})).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0);}
  function renderUro(){const st=state[mode],d=st.data,summary=$('uroboros-summary'),content=$('uroboros-content');$('uroboros-stop').hidden=!job;$('uroboros-compute').disabled=!!job;refreshDeltaControls();$('uroboros-pager').hidden=true;$('uroboros-status').textContent=job?(job.mode==='step'?t('Buscando invariante de uroboros…','Searching for a uroboros invariant…'):t('Calculando…','Computing…')):status==='cancelled'?t('Cálculo cancelado.','Computation cancelled.'):'';$('uroboros-results').hidden=d===null;if(d===null)return;summary.replaceChildren();content.replaceChildren();let total;
  if(mode==='bounded'){total=d.length;summaryRow(summary,t('Cantidad de invariantes','Number of invariants'),String(total));const list=document.createElement('div');list.className='wh-list';for(const v of d.slice(st.page*PAGE,(st.page+1)*PAGE))list.append(link(String(v),()=>{setMode('fixed');$('uroboros-delta').value=String(v);start();},t('Enumerar uroboros','Enumerate uroboros')));content.append(list);if(!total)content.textContent=t('No hay invariantes de uroboros.','No uroboros invariants.');}
- else{const rows=fixedRows(d);total=rows.length;summaryRow(summary,t('Cantidad de uroboros','Number of uroboros'),String(total));summaryRow(summary,t('Ciclos asociados','Associated cycles'),String(d.groups.length));
+ else{const rows=fixedRows(d);total=rows.length;if(!total)content.textContent=t('No hay uroboros con este invariante.','No uroboros have this invariant.');summaryRow(summary,t('Cantidad de uroboros','Number of uroboros'),String(total));summaryRow(summary,t('Ciclos asociados','Associated cycles'),String(d.groups.length));
  if(total){const table=document.createElement('table');table.className='zcf-table wh-table';const head=table.createTHead().insertRow();for(const name of [t('Uroboros','Uroboros'),t('Cadena dual','Dual chain'),'h']){const th=document.createElement('th');th.textContent=name;head.append(th);}const body=table.createTBody();for(const row of rows.slice(st.page*PAGE,(st.page+1)*PAGE)){const r=body.insertRow(),E=W.dual(row.B);r.insertCell().textContent=fmt(row.B);r.insertCell().append(link(fmt(E),()=>openWorm(E),t('Abrir en Agujeros de gusano','Open in Wormholes')));r.insertCell().textContent=String(row.h);}content.append(table);}}
  const pages=Math.max(1,Math.ceil(total/PAGE));$('uroboros-pager').hidden=pages<=1;$('uroboros-prev').disabled=st.page===0;$('uroboros-next').disabled=st.page+1>=pages;$('uroboros-page').textContent=t('Página','Page')+' '+(st.page+1)+' '+t('de','of')+' '+pages;}
- function start(ev){ev?.preventDefault();stop();status='';$('uroboros-error').hidden=true;const st=state[mode];let n;try{n=int($(mode==='fixed'?'uroboros-delta':'uroboros-N').value);}catch(e){st.data=null;renderUro();$('uroboros-error').textContent=e.message;$('uroboros-error').hidden=false;return;}st.input=n;st.page=0;st.data=null;
+ function start(ev){ev?.preventDefault();stop();status='';$('uroboros-error').hidden=true;const st=state[mode];let n;try{n=int($(mode==='fixed'?'uroboros-delta':'uroboros-N').value);}catch(e){st.data=null;renderUro();$('uroboros-error').dataset.kind='input';$('uroboros-error').textContent=e.message;$('uroboros-error').hidden=false;return;}st.input=n;st.page=0;st.data=null;
  if(mode==='bounded'&&n<=cacheN){st.data=cacheValues.filter(x=>x<=n);renderUro();return;}if(mode==='fixed'&&fixedCache.has(n)){st.data=fixedCache.get(n);renderUro();return;}
  launch(mode,n,data=>{if(mode==='bounded'){cacheN=n;cacheValues=data;}else{if(fixedCache.size>=32)fixedCache.delete(fixedCache.keys().next().value);fixedCache.set(n,data);}st.data=data;});}
- function launch(m,n,done){const id=serial;job={mode:m,n};renderUro();function fail(message){stop();$('uroboros-error').textContent=t('No se pudo completar el cálculo: ','Calculation could not finish: ')+message;$('uroboros-error').hidden=false;renderUro();}try{url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(url);worker.onmessage=ev=>{if(id!==serial)return;const {kind,data,message}=ev.data;if(kind==='error'){fail(message);return;}if(kind==='done'){stop();done(data);renderUro();}};worker.onerror=ev=>{if(id===serial)fail(ev.message||'Worker');};worker.postMessage({mode:m,n});}catch(e){fail(e.message);}}
+ function launch(m,n,done){const id=serial;job={mode:m,n};renderUro();function fail(message){stop();$('uroboros-error').dataset.kind='worker';$('uroboros-error').dataset.reason=message;$('uroboros-error').textContent=t('No se pudo completar el cálculo: ','Calculation could not finish: ')+message;$('uroboros-error').hidden=false;renderUro();}try{url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(url);worker.onmessage=ev=>{if(id!==serial)return;const {kind,data,message}=ev.data;if(kind==='error'){fail(message);return;}if(kind==='done'){stop();done(data);renderUro();}};worker.onerror=ev=>{if(id===serial)fail(ev.message||'Worker');};worker.postMessage({mode:m,n});}catch(e){fail(e.message);}}
  function refreshDeltaControls(){let n=null;try{n=int($('uroboros-delta').value);}catch{}$('uroboros-delta-up').disabled=!!job||n===null;$('uroboros-delta-down').disabled=!!job||n===null||n<=5n;}
  function stepDelta(direction){if(job||mode!=='fixed')return;let n;try{n=int($('uroboros-delta').value);}catch{return;}if(direction<0&&n<=5n)return;
  const neighbor=list=>direction<0?list.find(v=>v<n):list.findLast(v=>v>n);
@@ -3178,7 +3338,13 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
  $('uroboros-form').addEventListener('submit',start);$('uroboros-fixed').addEventListener('click',()=>setMode('fixed'));$('uroboros-bounded').addEventListener('click',()=>setMode('bounded'));$('uroboros-stop').addEventListener('click',cancel);
  for(const [id,m] of [['uroboros-delta','fixed'],['uroboros-N','bounded']])$(id).addEventListener('input',()=>{if(job)stop();state[m].data=null;state[m].page=0;status='';$('uroboros-error').hidden=true;renderUro();});
  $('uroboros-prev').addEventListener('click',()=>{state[mode].page--;renderUro();});$('uroboros-next').addEventListener('click',()=>{state[mode].page++;renderUro();});
- window.addEventListener('ncf:render',()=>{renderHJ();renderWorm();renderUro();});window.addEventListener('ncf:uroboros-leave',cancel);window.addEventListener('beforeunload',stop);
+ window.addEventListener('ncf:render',()=>{
+   renderHJ();renderWorm();renderUro();
+   const error=$('uroboros-error');
+   if(!error.hidden) error.textContent=error.dataset.kind==='input'
+     ?t('Introducir un entero no negativo.','Enter a nonnegative integer.')
+     :t('No se pudo completar el cálculo: ','Calculation could not finish: ')+error.dataset.reason;
+ });window.addEventListener('ncf:uroboros-leave',cancel);window.addEventListener('beforeunload',stop);
 })();
 
 </script>
@@ -3199,5 +3365,107 @@ self.onmessage=ev=>{if(ev.data.action!=='count')return enumerationHandler(ev);tr
   dialog.addEventListener('close', () => { opener?.focus(); opener = null; });
 })();
 </script>
+<script>
+(() => {
+  const dialog = document.getElementById('citation-dialog');
+  const opener = document.getElementById('citation-toggle');
+  const close = document.getElementById('citation-close');
+  const field = document.getElementById('citation-text');
+  const status = document.getElementById('citation-status');
+  let copied = null;
+  function renderStatus() {
+    const en = document.documentElement.lang === 'en';
+    status.textContent = copied === null ? '' : copied ? (en ? 'Copied.' : 'Copiado.') : (en ? 'Select and copy the citation manually.' : 'Seleccionar y copiar la cita manualmente.');
+  }
+  opener.addEventListener('click', () => { copied = null; renderStatus(); dialog.showModal(); close.focus(); });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => opener.focus());
+  document.getElementById('citation-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(field.value); copied = true; }
+    catch {
+      field.focus(); field.select();
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+    }
+    renderStatus();
+  });
+  window.addEventListener('ncf:render', renderStatus);
+})();
+</script>
+<script>
+(() => {
+  // Expose horizontal scrolling only where the current table exceeds its container.
+  for (const wrapper of document.querySelectorAll('.zcf-table-scroll, #uroboros-content')) {
+    const hint = document.createElement('p');
+    hint.className = 'scroll-help';
+    hint.hidden = true;
+    wrapper.before(hint);
+    function measure() {
+      const wide = wrapper.clientWidth > 0 && wrapper.scrollWidth > wrapper.clientWidth + 1;
+      hint.hidden = !wide;
+      if (wide) {
+        hint.textContent = document.documentElement.lang === 'en' ? 'Scroll horizontally to see all columns.' : 'Desplazarse horizontalmente para ver todas las columnas.';
+        wrapper.tabIndex = 0;
+      } else wrapper.removeAttribute('tabindex');
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(wrapper);
+    for (const table of wrapper.querySelectorAll('table')) observer.observe(table);
+    if (wrapper.id === 'uroboros-content') new MutationObserver(measure).observe(wrapper,{childList:true});
+    window.addEventListener('ncf:render',measure);
+  }
+  const fields = document.querySelectorAll('.field');
+  for (const field of fields) {
+    const input = field.querySelector('input');
+    const help = field.querySelector('.field-help');
+    if (!input || !help || input.hasAttribute('aria-describedby')) continue;
+    if (!help.id) help.id = input.id + '-help';
+    input.setAttribute('aria-describedby', help.id);
+  }
+
+  const status = document.createElement('span');
+  status.className = 'sr-only';
+  status.setAttribute('role', 'status');
+  document.body.append(status);
+  const ids = ['hj-reduced','hj-pair','hj-dual','cyclic-mq','cyclic-alpha','cyclic-beta','cyclic-gamma','cyclic-discrepancies','cyclic-square'];
+  const icon = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M12 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"/></svg>';
+  for (const id of ids) {
+    const value = document.getElementById(id);
+    const row = value.closest('.result-row');
+    row.classList.add('copy-row');
+    const button = document.createElement('button');
+    button.className = 'copy-value';
+    button.type = 'button';
+    button.innerHTML = icon;
+    row.append(button);
+    function translate() {
+      const label = row.querySelector('.result-label').textContent;
+      button.title = (document.documentElement.lang === 'en' ? 'Copy ' : 'Copiar ') + label;
+      button.setAttribute('aria-label', button.title);
+    }
+    translate();
+    window.addEventListener('ncf:render', translate);
+    let timer;
+    button.addEventListener('click', async () => {
+      const en = document.documentElement.lang === 'en';
+      let copied = true;
+      try { await navigator.clipboard.writeText(value.textContent); }
+      catch {
+        const range = document.createRange();
+        range.selectNodeContents(value);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try { copied = document.execCommand('copy'); } catch { copied = false; }
+      }
+      clearTimeout(timer);
+      status.textContent = copied ? (en ? 'Copied.' : 'Copiado.') : (en ? 'Copy the selected value manually.' : 'Copiar manualmente el valor seleccionado.');
+      button.textContent = copied ? '✓' : '…';
+      timer = setTimeout(() => { button.innerHTML = icon; status.textContent = ''; }, 1700);
+    });
+  }
+})();
+</script>
+
+<script>window.dispatchEvent(new Event('ncf:render'));</script>
 </body>
 </html>
